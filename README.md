@@ -258,6 +258,13 @@ npm test        # build + smoke test over stdio (no teamserver needed)
 Layout: `src/adaptix.ts` is the API client (login + the read-only endpoints);
 `src/index.ts` registers the MCP tools. `test/` is a stdio smoke suite.
 
+Dependabot PRs need no review when they are patch or minor bumps: the
+`dependabot-merge` job in `.github/workflows/test.yml` merges them once the test
+matrix (Node 20/22/24) is green, and a red leg leaves the PR open. Semver-major
+bumps are never merged automatically — a major is a migration — so they wait for
+a human. The groups in `.github/dependabot.yml` claim minor and patch only, so a
+major always arrives as its own PR instead of holding a group back.
+
 ## Security notes
 
 See [SECURITY.md](SECURITY.md) for the threat model, the supported-version

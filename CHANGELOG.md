@@ -2,6 +2,15 @@
 
 Versions below are this project's.
 
+## Unreleased
+
+### CI
+
+- Dependabot patch/minor bumps merge themselves once the Node 20/22/24 test
+  matrix passes (`dependabot-merge` job in `test.yml`, gated by `needs: test`).
+  Majors stay open for review, and the `mcp-sdk` / `tooling` groups now claim
+  minor and patch only, so a major no longer holds a grouped PR back.
+
 ## 0.3.1 — 2026-11-18
 
 Linked beacons, and a way to see why a command did not run.
